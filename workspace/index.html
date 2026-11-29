@@ -32,3 +32,4 @@ $('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(s,
 $('importButton').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>20000000)throw Error();const v=JSON.parse(await f.text());if(!valid(v))throw Error();if(!confirm('Mevcut kayıtlar yedekle değiştirilsin mi?'))return;s={projects:v.projects.map(p=>({name:p.name,tasks:p.tasks.map(t=>({text:t.text,done:t.done}))})),active:v.active,notes:v.notes,minutes:v.minutes,theme:v.theme};if(save())$('message').textContent='Yedek yüklendi.';render()}catch(err){$('message').textContent='Geçersiz yedek dosyası.'}finally{e.target.value=''}};
 render();draw();
 </script></body></html>
+<!-- NECO Workspace 1.0 -->
